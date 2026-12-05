@@ -9,58 +9,93 @@ import { ProfileForm } from '../profile/ProfileForm';
 
 function Welcome({ onStart }: { onStart: () => void }) {
   return (
-    <div className="relative z-10 mx-auto grid w-full max-w-5xl items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-      {/* Mobile centered logo */}
-      <div className="flex justify-center lg:hidden">
-        <Logo height={30} />
+    <div className="relative z-10 mx-auto grid w-full max-w-5xl items-center gap-7 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
+      {/* Mobile top bar */}
+      <div className="flex items-center justify-between lg:hidden">
+        <Logo height={28} />
+        <span className="text-[11px] font-medium text-neutral-400">Gratis · Tanpa akun</span>
       </div>
 
-      {/* Left copy (below mascot on mobile) */}
-      <div className="animate-fade-up order-2 min-w-0 text-center lg:order-1 lg:text-left">
+      {/* Left copy & CTA */}
+      <div className="animate-fade-up order-2 min-w-0 lg:order-1">
         <div className="hidden lg:block">
           <Logo height={34} />
         </div>
 
-        <h1 className="text-[28px] leading-[1.18] font-semibold tracking-tight text-[#111111] sm:text-4xl lg:mt-8 lg:text-[46px]">
-          Belajar apa saja, dengan cara yang pas buat kamu.
+        <h1 className="text-center text-[30px] leading-[1.14] font-semibold tracking-tight text-[#111111] sm:text-4xl lg:mt-8 lg:text-left lg:text-[48px]">
+          Belajar apa saja,{' '}
+          <span className="text-sky-600">sesuai caramu.</span>
         </h1>
-        <p className="mx-auto mt-3.5 max-w-md text-sm leading-6 text-neutral-500 sm:text-[15px] sm:leading-7 lg:mx-0 lg:mt-5">
-          Lumi menyesuaikan bahasa, contoh, dan alur belajar sesuai usia dan jenjangmu—lewat tulisan maupun ngobrol
-          langsung.
+        <p className="mx-auto mt-3.5 max-w-md text-center text-sm leading-6 text-neutral-500 sm:text-[15px] sm:leading-7 lg:mx-0 lg:mt-5 lg:text-left">
+          Pahami materi rumit lewat penjelasan yang pas dengan usia dan jenjangmu—bisa baca santai, latihan soal, atau
+          ngobrol langsung bareng Hiro.
         </p>
 
-        <div className="mt-7 flex flex-col items-center gap-3 sm:mt-9 lg:flex-row lg:items-center">
+        <div className="mt-6 flex flex-col gap-3 sm:mt-8 lg:flex-row lg:items-center">
           <Button
             size="lg"
             onClick={onStart}
             iconRight={<ArrowRight className="size-4" />}
-            className="w-full max-w-xs sm:w-auto"
+            className="w-full shadow-md shadow-black/10 lg:w-auto"
           >
             Mulai sekarang
           </Button>
-          <span className="text-xs text-neutral-400">Gratis · Tanpa daftar akun</span>
+          <span className="hidden text-xs text-neutral-400 lg:inline">Gratis · Tanpa daftar akun</span>
+        </div>
+
+        {/* Minimalist 3-column highlight strip */}
+        <div className="mt-7 grid grid-cols-3 divide-x divide-neutral-200/80 rounded-2xl border border-neutral-200/80 bg-white/85 py-3 text-center backdrop-blur-sm sm:mt-9 lg:max-w-md">
+          <div className="px-2">
+            <p className="text-sm font-semibold text-[#111111] sm:text-[15px]">TK–Umum</p>
+            <p className="mt-0.5 text-[11px] text-neutral-400">Adaptif</p>
+          </div>
+          <div className="px-2">
+            <p className="text-sm font-semibold text-[#111111] sm:text-[15px]">Teks & Suara</p>
+            <p className="mt-0.5 text-[11px] text-neutral-400">Interaktif</p>
+          </div>
+          <div className="px-2">
+            <p className="text-sm font-semibold text-[#111111] sm:text-[15px]">100%</p>
+            <p className="mt-0.5 text-[11px] text-neutral-400">Gratis</p>
+          </div>
         </div>
       </div>
 
-      {/* Right mascot (top center on mobile) */}
+      {/* Right elevated visual showcase card */}
       <div
-        className="animate-fade-up relative order-1 flex min-w-0 justify-center lg:order-2"
+        className="animate-fade-up order-1 min-w-0 lg:order-2"
         style={{ animationDelay: '70ms' }}
       >
-        <div className="relative grid place-items-center py-2 sm:py-6 lg:py-16">
-          <span className="absolute size-44 rounded-full bg-sky-100/65 sm:size-64 lg:size-80" />
-          <span className="absolute size-36 rounded-full border border-sky-200/70 bg-white/80 sm:size-52 lg:size-64" />
-          <div className="relative z-10 scale-[0.76] sm:scale-95 lg:scale-110">
-            <SharkMascot stage="standby" mouth="closed" />
+        <div className="relative overflow-hidden rounded-[28px] border border-sky-200/70 bg-gradient-to-b from-sky-50/90 via-white/95 to-white p-4 shadow-[0_20px_50px_-24px_rgba(14,165,233,0.28)] sm:p-6">
+          {/* Subtle top status row */}
+          <div className="flex items-center justify-between text-[11px] font-medium text-neutral-500">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="size-2 rounded-full bg-emerald-500" />
+              Hiro si Hiu
+            </span>
+            <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] text-sky-700 ring-1 ring-sky-200/70">
+              Siap nemenin belajar
+            </span>
           </div>
 
-          <div className="absolute top-2 -left-4 hidden rounded-2xl border border-neutral-200/80 bg-white/95 px-3.5 py-2.5 shadow-sm lg:block">
-            <p className="text-[11px] text-neutral-400">Hiro bilang</p>
-            <p className="text-xs font-medium text-[#111111]">Halo! Mau belajar apa hari ini?</p>
+          {/* Mascot center stage */}
+          <div className="relative my-2 flex justify-center sm:my-4">
+            <div className="scale-[0.76] sm:scale-95">
+              <SharkMascot stage="standby" mouth="closed" />
+            </div>
           </div>
-          <div className="absolute -right-2 bottom-2 hidden rounded-2xl border border-neutral-200/80 bg-white/95 px-3.5 py-2.5 shadow-sm lg:block">
-            <p className="text-[11px] text-neutral-400">Belajar adaptif</p>
-            <p className="text-xs font-semibold text-sky-600">Sesuai gaya belajarmu</p>
+
+          {/* Mini live-conversation preview */}
+          <div className="space-y-2 rounded-2xl border border-neutral-200/70 bg-neutral-50/80 p-3 text-xs">
+            <div className="flex justify-end">
+              <span className="rounded-2xl rounded-br-sm bg-[#111111] px-3 py-1.5 text-[11px] font-medium text-white">
+                Kenapa langit warnanya biru?
+              </span>
+            </div>
+            <div className="flex justify-start">
+              <span className="max-w-[90%] rounded-2xl rounded-bl-sm border border-neutral-200/80 bg-white px-3 py-1.5 text-[11px] leading-relaxed text-neutral-700">
+                Cahaya matahari dipecah atmosfer—gelombang biru paling mudah menyebar ke segala arah!
+              </span>
+            </div>
           </div>
         </div>
       </div>
