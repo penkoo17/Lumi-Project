@@ -36,43 +36,55 @@ const FEATURES = [
 
 function Welcome({ onStart }: { onStart: () => void }) {
   return (
-    <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-      <div className="animate-fade-up order-2 lg:order-1">
-        <Logo height={34} />
-
-        <span className="mt-8 inline-flex items-center gap-1.5 rounded-full border border-sky-200/80 bg-sky-50/80 px-3 py-1 text-xs font-medium text-sky-700">
-          <Sparkles className="size-3.5" />
-          Teman belajar berbasis AI
+    <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-6 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+      {/* Mobile-only top logo */}
+      <div className="flex items-center justify-between lg:hidden">
+        <Logo height={28} />
+        <span className="inline-flex items-center gap-1 rounded-full border border-sky-200/80 bg-sky-50/80 px-2.5 py-1 text-[11px] font-medium text-sky-700">
+          <Sparkles className="size-3" />
+          AI Belajar
         </span>
+      </div>
 
-        <h1 className="mt-4 text-3xl leading-tight font-semibold tracking-tight text-[#111111] sm:text-4xl lg:text-[44px]">
+      <div className="animate-fade-up order-2 lg:order-1">
+        <div className="hidden lg:block">
+          <Logo height={34} />
+          <span className="mt-8 inline-flex items-center gap-1.5 rounded-full border border-sky-200/80 bg-sky-50/80 px-3 py-1 text-xs font-medium text-sky-700">
+            <Sparkles className="size-3.5" />
+            Teman belajar berbasis AI
+          </span>
+        </div>
+
+        <h1 className="text-center text-[26px] leading-tight font-semibold tracking-tight text-[#111111] sm:text-4xl lg:mt-4 lg:text-left lg:text-[44px]">
           Belajar apa saja, dengan cara yang pas buat kamu.
         </h1>
-        <p className="mt-4 max-w-xl text-[15px] leading-7 text-neutral-500">
+        <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-6 text-neutral-500 sm:text-[15px] sm:leading-7 lg:mx-0 lg:mt-4 lg:text-left">
           Lumi menyesuaikan bahasa, contoh, dan alur belajar dengan usia dan jenjangmu. Bisa lewat tulisan, bisa juga
           ngobrol langsung lewat suara.
         </p>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col items-center gap-2.5 sm:mt-8 sm:flex-row lg:items-center">
           <Button size="lg" onClick={onStart} iconRight={<ArrowRight className="size-4" />} className="w-full sm:w-auto">
             Mulai sekarang
           </Button>
-          <span className="text-xs text-neutral-400">Gratis · tanpa daftar akun · data tersimpan di perangkatmu</span>
+          <span className="text-center text-[11px] text-neutral-400 sm:text-xs lg:text-left">
+            Gratis · tanpa daftar akun · tersimpan di perangkatmu
+          </span>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="mt-7 grid grid-cols-1 gap-2.5 sm:mt-10 sm:grid-cols-2 sm:gap-3">
           {FEATURES.map((feature) => {
             const Icon = feature.icon;
             return (
               <div
                 key={feature.title}
-                className="flex items-start gap-3 rounded-2xl border border-neutral-200/80 bg-white/90 p-4 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md hover:shadow-sky-950/5"
+                className="flex items-start gap-3 rounded-2xl border border-neutral-200/80 bg-white/90 p-3.5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md hover:shadow-sky-950/5 sm:p-4"
               >
-                <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${feature.tone}`}>
+                <span className={`grid size-8 shrink-0 place-items-center rounded-xl sm:size-9 ${feature.tone}`}>
                   <Icon className="size-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[#111111]">{feature.title}</p>
+                  <p className="text-[13px] font-semibold text-[#111111] sm:text-sm">{feature.title}</p>
                   <p className="mt-0.5 text-xs leading-5 text-neutral-500">{feature.text}</p>
                 </div>
               </div>
@@ -82,18 +94,18 @@ function Welcome({ onStart }: { onStart: () => void }) {
       </div>
 
       <div className="animate-fade-up relative order-1 flex flex-col items-center lg:order-2" style={{ animationDelay: '80ms' }}>
-        <div className="relative grid w-full max-w-md place-items-center py-20 lg:py-24">
-          <span className="absolute size-[280px] rounded-full bg-sky-100/60 sm:size-[340px]" />
-          <span className="absolute size-[210px] rounded-full border border-sky-200/70 bg-white/70 sm:size-[260px]" />
-          <div className="relative z-10 sm:scale-110">
+        <div className="relative grid w-full max-w-md place-items-center py-2 sm:py-10 lg:py-24">
+          <span className="absolute size-44 rounded-full bg-sky-100/60 sm:size-[300px] lg:size-[340px]" />
+          <span className="absolute size-36 rounded-full border border-sky-200/70 bg-white/70 sm:size-[230px] lg:size-[260px]" />
+          <div className="relative z-10 scale-[0.78] sm:scale-100 lg:scale-110">
             <SharkMascot stage="standby" mouth="closed" />
           </div>
 
-          <div className="absolute top-2 left-4 hidden rounded-2xl border border-neutral-200/80 bg-white/95 px-3.5 py-2.5 shadow-sm sm:block">
+          <div className="absolute top-2 left-4 hidden rounded-2xl border border-neutral-200/80 bg-white/95 px-3.5 py-2.5 shadow-sm lg:block">
             <p className="text-[11px] text-neutral-400">Hiro bilang</p>
             <p className="text-xs font-medium text-[#111111]">Halo! Mau belajar apa hari ini?</p>
           </div>
-          <div className="absolute right-4 bottom-2 hidden rounded-2xl border border-neutral-200/80 bg-white/95 px-3.5 py-2.5 shadow-sm sm:block">
+          <div className="absolute right-4 bottom-2 hidden rounded-2xl border border-neutral-200/80 bg-white/95 px-3.5 py-2.5 shadow-sm lg:block">
             <p className="text-[11px] text-neutral-400">Nilai latihan</p>
             <p className="text-xs font-semibold text-emerald-600">Naik terus tiap hari</p>
           </div>
