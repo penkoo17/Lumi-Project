@@ -49,14 +49,14 @@ export function Sidebar({ view, onNavigate }: SidebarProps) {
 
   return (
     <aside className="hidden w-64 shrink-0 flex-col border-r border-neutral-200/80 bg-[#fbfbfd] md:flex">
-      <div className="flex h-16 items-center px-5">
+      <div className="flex h-20 items-center px-5">
         <button
           type="button"
           onClick={() => onNavigate({ name: 'home' })}
           className="focus:outline-none"
           aria-label="Beranda Lumi"
         >
-          <Logo height={30} />
+          <Logo height={44} />
         </button>
       </div>
 

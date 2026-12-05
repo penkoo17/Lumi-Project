@@ -80,7 +80,7 @@ export function HomePage({ onStartTopic, onOpenSession, onViewHistory, onOpenPro
         <div className="mx-auto max-w-5xl px-4 pt-6 pb-28 sm:px-6 md:px-10 md:py-10">
           {/* Mobile Brand & Clickable Profile Avatar */}
           <div className="mb-6 flex items-center justify-between md:hidden">
-            <Logo height={28} />
+            <Logo height={40} />
             {profile && (
               <button
                 type="button"

@@ -51,7 +51,7 @@ export function WritePage({ draft, onStartTopic, onOpenSession, onOpenProfile }:
         <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 pt-6 pb-28 sm:px-6 md:px-10 md:py-10">
           {/* Mobile Brand & Profile Bar */}
           <div className="mb-6 flex items-center justify-between md:hidden">
-            <Logo height={28} />
+            <Logo height={40} />
             {profile && (
               <button
                 type="button"
