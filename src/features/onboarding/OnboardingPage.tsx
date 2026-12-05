@@ -26,10 +26,6 @@ function Welcome({ onStart }: { onStart: () => void }) {
           Belajar apa saja,{' '}
           <span className="text-sky-600">sesuai caramu.</span>
         </h1>
-        <p className="mx-auto mt-3.5 max-w-md text-center text-sm leading-6 text-neutral-500 sm:text-[15px] sm:leading-7 lg:mx-0 lg:mt-5 lg:text-left">
-          Pahami materi rumit lewat penjelasan yang pas dengan usia dan jenjangmu—bisa baca santai, latihan soal, atau
-          ngobrol langsung bareng Hiro.
-        </p>
 
         <div className="mt-6 flex flex-col gap-3 sm:mt-8 lg:flex-row lg:items-center">
           <Button
@@ -41,22 +37,6 @@ function Welcome({ onStart }: { onStart: () => void }) {
             Mulai sekarang
           </Button>
           <span className="hidden text-xs text-neutral-400 lg:inline">Gratis · Tanpa daftar akun</span>
-        </div>
-
-        {/* Minimalist 3-column highlight strip */}
-        <div className="mt-7 grid grid-cols-3 divide-x divide-neutral-200/80 rounded-2xl border border-neutral-200/80 bg-white/85 py-3 text-center backdrop-blur-sm sm:mt-9 lg:max-w-md">
-          <div className="px-2">
-            <p className="text-sm font-semibold text-[#111111] sm:text-[15px]">TK–Umum</p>
-            <p className="mt-0.5 text-[11px] text-neutral-400">Adaptif</p>
-          </div>
-          <div className="px-2">
-            <p className="text-sm font-semibold text-[#111111] sm:text-[15px]">Teks & Suara</p>
-            <p className="mt-0.5 text-[11px] text-neutral-400">Interaktif</p>
-          </div>
-          <div className="px-2">
-            <p className="text-sm font-semibold text-[#111111] sm:text-[15px]">100%</p>
-            <p className="mt-0.5 text-[11px] text-neutral-400">Gratis</p>
-          </div>
         </div>
       </div>
 
