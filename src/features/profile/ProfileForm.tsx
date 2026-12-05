@@ -56,8 +56,8 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: ProfileFormProps
         <SeaAvatarPicker value={avatar} onChange={setAvatar} />
       </div>
 
-      <div className="grid grid-cols-[1fr_84px] gap-2.5 sm:grid-cols-[1fr_120px] sm:gap-4">
-        <label className="block">
+      <div className="grid grid-cols-[minmax(0,1fr)_84px] gap-2.5 sm:grid-cols-[minmax(0,1fr)_120px] sm:gap-4">
+        <label className="block min-w-0">
           <span className="mb-1.5 block text-xs font-medium text-neutral-700 sm:text-sm">Nama</span>
           <input
             value={name}
@@ -68,7 +68,7 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: ProfileFormProps
           {errors.name && <span className="mt-1.5 block text-xs text-rose-600">{errors.name}</span>}
         </label>
 
-        <label className="block">
+        <label className="block min-w-0">
           <span className="mb-1.5 block text-xs font-medium text-neutral-700 sm:text-sm">Umur</span>
           <input
             type="number"
