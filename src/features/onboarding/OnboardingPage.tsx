@@ -9,18 +9,18 @@ import { ProfileForm } from '../profile/ProfileForm';
 
 function Welcome({ onStart }: { onStart: () => void }) {
   return (
-    <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-2.5rem)] w-full max-w-5xl flex-col justify-center gap-7 lg:grid lg:min-h-0 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
-      {/* Mobile top bar — pinned cleanly near top for even top/bottom balance */}
-      <div className="flex items-center justify-between lg:hidden pt-3">
-        <Logo height={60} />
-        <span className="rounded-full border border-neutral-200/80 bg-white/85 px-2.5 py-1 text-[11px] font-medium text-neutral-500">
+    <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-2.5rem)] w-full max-w-5xl flex-col justify-start gap-4 lg:grid lg:min-h-0 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
+      {/* Mobile header — logo centered, badge below */}
+      <div className="flex flex-col items-center gap-2.5 pt-2 lg:hidden">
+        <Logo height={72} />
+        <span className="rounded-full border border-sky-200/80 bg-white/90 px-3 py-1 text-[11px] font-medium text-sky-700 shadow-2xs">
           Gratis · Tanpa akun
         </span>
       </div>
 
       {/* Right elevated visual showcase card (middle on mobile, right on PC) */}
       <div
-        className="animate-fade-up relative min-w-0 lg:order-2"
+        className="animate-fade-up relative flex min-w-0 flex-1 flex-col justify-center lg:order-2 lg:block lg:flex-none"
         style={{ animationDelay: '70ms' }}
       >
         <div
