@@ -240,7 +240,7 @@ interface SeaAvatarPickerProps {
 
 export function SeaAvatarPicker({ value, onChange }: SeaAvatarPickerProps) {
   return (
-    <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+    <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 sm:gap-2.5">
       {SEA_AVATARS.map((item) => {
         const active = item.id === value;
         return (
@@ -249,14 +249,19 @@ export function SeaAvatarPicker({ value, onChange }: SeaAvatarPickerProps) {
             type="button"
             onClick={() => onChange(item.id)}
             className={cn(
-              'flex flex-col items-center gap-1.5 rounded-2xl border p-2.5 transition active:scale-95',
+              'flex min-w-0 flex-col items-center gap-1 rounded-2xl border p-2 transition active:scale-95 sm:gap-1.5 sm:p-2.5',
               active
                 ? 'border-[#111111] bg-sky-50/70 ring-1 ring-[#111111]'
                 : 'border-neutral-200/80 bg-white hover:border-sky-300 hover:bg-neutral-50',
             )}
           >
-            <SeaAvatar avatar={item.id} className="size-11" />
-            <span className={cn('text-[11px] font-medium', active ? 'text-[#111111]' : 'text-neutral-500')}>
+            <SeaAvatar avatar={item.id} className="size-9 sm:size-11" />
+            <span
+              className={cn(
+                'max-w-full truncate text-[10px] font-medium sm:text-[11px]',
+                active ? 'text-[#111111]' : 'text-neutral-500',
+              )}
+            >
               {item.label}
             </span>
           </button>

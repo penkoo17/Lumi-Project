@@ -50,27 +50,26 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: ProfileFormProps
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6" noValidate>
       <div>
-        <span className="mb-2 block text-sm font-medium text-neutral-800">Pilih avatar hewan laut</span>
+        <span className="mb-2 block text-xs font-medium text-neutral-700 sm:text-sm">Pilih avatar hewan laut</span>
         <SeaAvatarPicker value={avatar} onChange={setAvatar} />
       </div>
 
-      <div className="grid grid-cols-[1fr_92px] gap-3 sm:grid-cols-[1fr_120px] sm:gap-4">
+      <div className="grid grid-cols-[1fr_84px] gap-2.5 sm:grid-cols-[1fr_120px] sm:gap-4">
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-neutral-800">Nama</span>
+          <span className="mb-1.5 block text-xs font-medium text-neutral-700 sm:text-sm">Nama</span>
           <input
             value={name}
             onChange={(event) => setName(event.target.value)}
             placeholder="Nama panggilan"
-            autoFocus={!initial}
             className={inputClass}
           />
           {errors.name && <span className="mt-1.5 block text-xs text-rose-600">{errors.name}</span>}
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-neutral-800">Umur</span>
+          <span className="mb-1.5 block text-xs font-medium text-neutral-700 sm:text-sm">Umur</span>
           <input
             type="number"
             inputMode="numeric"
@@ -84,7 +83,7 @@ export function ProfileForm({ initial, submitLabel, onSubmit }: ProfileFormProps
       </div>
 
       <fieldset className="min-w-0">
-        <legend className="mb-1.5 text-sm font-medium text-neutral-800">Jenjang pendidikan</legend>
+        <legend className="mb-1.5 text-xs font-medium text-neutral-700 sm:text-sm">Jenjang pendidikan</legend>
         <div className="space-y-2">
           {EDUCATION_LEVELS.map((option) => {
             const active = option.value === level;

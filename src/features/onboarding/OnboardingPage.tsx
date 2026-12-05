@@ -119,22 +119,27 @@ function ProfileStep({ onBack }: { onBack: () => void }) {
   const { saveProfile } = useLearning();
 
   return (
-    <div className="relative z-10 mx-auto grid w-full max-w-5xl items-start gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+    <div className="relative z-10 mx-auto grid w-full max-w-5xl items-start gap-5 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
       <div className="animate-fade-up lg:sticky lg:top-12">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 transition hover:text-[#111111]"
-        >
-          <ArrowLeft className="size-4" />
-          Kembali
-        </button>
+        <div className="flex items-center justify-between lg:block">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200/80 bg-white/90 px-3 py-1.5 text-xs font-medium text-neutral-600 transition hover:text-[#111111] lg:border-0 lg:bg-transparent lg:p-0 lg:text-sm"
+          >
+            <ArrowLeft className="size-3.5 lg:size-4" />
+            Kembali
+          </button>
 
-        <div className="mt-6">
-          <Logo height={30} />
+          <div className="lg:mt-6">
+            <Logo height={26} />
+          </div>
         </div>
-        <h1 className="mt-6 text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">Buat profil belajar</h1>
-        <p className="mt-2 max-w-sm text-sm leading-6 text-neutral-500">
+
+        <h1 className="mt-4 text-xl font-semibold tracking-tight text-[#111111] sm:text-2xl lg:mt-6 lg:text-3xl">
+          Buat profil belajar
+        </h1>
+        <p className="mt-1.5 max-w-sm text-xs leading-5 text-neutral-500 sm:text-sm sm:leading-6">
           Lumi menyesuaikan bahasa, contoh, dan cara jelasin materi biar pas sama kamu.
         </p>
 
@@ -153,7 +158,7 @@ function ProfileStep({ onBack }: { onBack: () => void }) {
       </div>
 
       <div
-        className="animate-fade-up rounded-2xl border border-neutral-200/80 bg-white/95 p-5 shadow-xs sm:p-6 lg:p-8"
+        className="animate-fade-up rounded-2xl border border-neutral-200/80 bg-white/95 p-4 shadow-xs sm:p-6 lg:p-8"
         style={{ animationDelay: '60ms' }}
       >
         <ProfileForm submitLabel="Mulai belajar" onSubmit={saveProfile} />
