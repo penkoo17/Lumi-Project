@@ -11,15 +11,15 @@ function Welcome({ onStart }: { onStart: () => void }) {
   return (
     <div className="relative z-10 mx-auto grid w-full max-w-5xl items-center gap-7 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
       {/* Mobile top bar */}
-      <div className="flex items-center justify-between lg:hidden">
-        <Logo height={38} />
+      <div className="flex items-center justify-between pt-1 lg:hidden">
+        <Logo height={46} />
         <span className="text-xs font-medium text-neutral-400">Gratis · Tanpa akun</span>
       </div>
 
       {/* Left copy & CTA */}
       <div className="animate-fade-up order-2 min-w-0 lg:order-1">
         <div className="hidden lg:block">
-          <Logo height={42} />
+          <Logo height={50} />
         </div>
 
         <h1 className="text-center text-[30px] leading-[1.14] font-semibold tracking-tight text-[#111111] sm:text-4xl lg:mt-8 lg:text-left lg:text-[48px]">
