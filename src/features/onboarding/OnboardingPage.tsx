@@ -9,74 +9,80 @@ import { ProfileForm } from '../profile/ProfileForm';
 
 function Welcome({ onStart }: { onStart: () => void }) {
   return (
-    <div className="relative z-10 mx-auto grid w-full max-w-5xl items-center gap-7 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
-      {/* Mobile top bar */}
-      <div className="flex items-center justify-between pt-1 lg:hidden">
-        <Logo height={46} />
-        <span className="text-xs font-medium text-neutral-400">Gratis · Tanpa akun</span>
+    <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-2.5rem)] w-full max-w-5xl flex-col justify-between gap-5 lg:grid lg:min-h-0 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
+      {/* Mobile top bar — pinned cleanly near top for even top/bottom balance */}
+      <div className="flex items-center justify-between lg:hidden">
+        <Logo height={38} />
+        <span className="rounded-full border border-neutral-200/80 bg-white/85 px-2.5 py-1 text-[11px] font-medium text-neutral-500">
+          Gratis · Tanpa akun
+        </span>
       </div>
 
-      {/* Left copy & CTA */}
-      <div className="animate-fade-up order-2 min-w-0 lg:order-1">
-        <div className="hidden lg:block">
-          <Logo height={50} />
-        </div>
-
-        <h1 className="text-center text-[30px] leading-[1.14] font-semibold tracking-tight text-[#111111] sm:text-4xl lg:mt-8 lg:text-left lg:text-[48px]">
-          Belajar apa saja,{' '}
-          <span className="text-sky-600">sesuai caramu.</span>
-        </h1>
-
-        <div className="mt-6 flex flex-col gap-3 sm:mt-8 lg:flex-row lg:items-center">
-          <Button
-            size="lg"
-            onClick={onStart}
-            iconRight={<ArrowRight className="size-4" />}
-            className="w-full shadow-md shadow-black/10 lg:w-auto"
-          >
-            Mulai sekarang
-          </Button>
-          <span className="hidden text-xs text-neutral-400 lg:inline">Gratis · Tanpa daftar akun</span>
-        </div>
-      </div>
-
-      {/* Right elevated visual showcase card */}
+      {/* Right elevated visual showcase card (middle on mobile, right on PC) */}
       <div
-        className="animate-fade-up order-1 min-w-0 lg:order-2"
+        className="animate-fade-up relative min-w-0 lg:order-2"
         style={{ animationDelay: '70ms' }}
       >
-        <div className="relative overflow-hidden rounded-[28px] border border-sky-200/70 bg-gradient-to-b from-sky-50/90 via-white/95 to-white p-4 shadow-[0_20px_50px_-24px_rgba(14,165,233,0.28)] sm:p-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-4 hidden rounded-[36px] bg-gradient-to-tr from-sky-200/40 via-sky-100/20 to-transparent blur-2xl lg:block"
+        />
+        <div className="relative overflow-hidden rounded-[26px] border border-sky-200/75 bg-gradient-to-b from-sky-50/90 via-white/95 to-white p-4 shadow-[0_20px_50px_-24px_rgba(14,165,233,0.28)] sm:p-6 lg:rounded-[30px] lg:p-7">
           {/* Subtle top status row */}
           <div className="flex items-center justify-between text-[11px] font-medium text-neutral-500">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="size-2 rounded-full bg-emerald-500" />
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#111111]">
+              <span className="size-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15" />
               Hiro si Hiu
             </span>
-            <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] text-sky-700 ring-1 ring-sky-200/70">
+            <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-medium text-sky-700 ring-1 ring-sky-200/70">
               Siap nemenin belajar
             </span>
           </div>
 
           {/* Mascot center stage */}
-          <div className="relative my-2 flex justify-center sm:my-4">
-            <div className="scale-[0.76] sm:scale-95">
+          <div className="relative my-1 flex justify-center sm:my-3 lg:my-4">
+            <div className="scale-[0.76] sm:scale-95 lg:scale-100">
               <SharkMascot stage="standby" mouth="closed" />
             </div>
           </div>
 
           {/* Mini live-conversation preview */}
-          <div className="space-y-2 rounded-2xl border border-neutral-200/70 bg-neutral-50/80 p-3 text-xs">
+          <div className="space-y-2 rounded-2xl border border-neutral-200/70 bg-neutral-50/85 p-3 text-xs lg:p-3.5">
             <div className="flex justify-end">
-              <span className="rounded-2xl rounded-br-sm bg-[#111111] px-3 py-1.5 text-[11px] font-medium text-white">
+              <span className="rounded-2xl rounded-br-sm bg-[#111111] px-3 py-1.5 text-[11px] font-medium text-white shadow-xs">
                 Kenapa langit warnanya biru?
               </span>
             </div>
             <div className="flex justify-start">
-              <span className="max-w-[90%] rounded-2xl rounded-bl-sm border border-neutral-200/80 bg-white px-3 py-1.5 text-[11px] leading-relaxed text-neutral-700">
+              <span className="max-w-[92%] rounded-2xl rounded-bl-sm border border-neutral-200/80 bg-white px-3 py-1.5 text-[11px] leading-relaxed text-neutral-700 shadow-2xs">
                 Cahaya matahari dipecah atmosfer—gelombang biru paling mudah menyebar ke segala arah!
               </span>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Left copy & CTA (bottom on mobile, left on PC) */}
+      <div className="animate-fade-up min-w-0 lg:order-1">
+        <div className="hidden lg:block">
+          <Logo height={46} />
+        </div>
+
+        <h1 className="text-center text-[28px] leading-[1.14] font-semibold tracking-tight text-[#111111] sm:text-4xl lg:mt-7 lg:text-left lg:text-[52px] lg:leading-[1.1]">
+          Belajar apa saja,{' '}
+          <span className="text-sky-600">sesuai caramu.</span>
+        </h1>
+
+        <div className="mt-5 flex flex-col gap-3 sm:mt-7 lg:mt-8 lg:flex-row lg:items-center lg:gap-4">
+          <Button
+            size="lg"
+            onClick={onStart}
+            iconRight={<ArrowRight className="size-4" />}
+            className="w-full rounded-2xl shadow-md shadow-black/10 lg:w-auto lg:px-7"
+          >
+            Mulai sekarang
+          </Button>
+          <span className="hidden text-xs font-medium text-neutral-400 lg:inline">Gratis · Tanpa daftar akun</span>
         </div>
       </div>
     </div>
@@ -139,7 +145,7 @@ export function OnboardingPage() {
   const [step, setStep] = useState<'welcome' | 'profile'>('welcome');
 
   return (
-    <div className="relative flex min-h-dvh w-full items-center justify-center overflow-x-hidden px-4 py-8 sm:px-8 lg:py-10">
+    <div className="relative flex min-h-dvh w-full items-center justify-center overflow-x-hidden px-4 py-5 sm:px-8 lg:py-10">
       <OceanSurfaceBg />
       {step === 'welcome' ? <Welcome onStart={() => setStep('profile')} /> : <ProfileStep onBack={() => setStep('welcome')} />}
     </div>
