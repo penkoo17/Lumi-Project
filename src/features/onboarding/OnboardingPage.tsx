@@ -9,10 +9,10 @@ import { ProfileForm } from '../profile/ProfileForm';
 
 function Welcome({ onStart }: { onStart: () => void }) {
   return (
-    <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-2.5rem)] w-full max-w-5xl flex-col justify-between gap-5 lg:grid lg:min-h-0 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
+    <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-2.5rem)] w-full max-w-5xl flex-col justify-center gap-7 lg:grid lg:min-h-0 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
       {/* Mobile top bar — pinned cleanly near top for even top/bottom balance */}
-      <div className="flex items-center justify-between lg:hidden -mt-1">
-        <Logo height={56} />
+      <div className="flex items-center justify-between lg:hidden pt-3">
+        <Logo height={60} />
         <span className="rounded-full border border-neutral-200/80 bg-white/85 px-2.5 py-1 text-[11px] font-medium text-neutral-500">
           Gratis · Tanpa akun
         </span>
@@ -63,12 +63,12 @@ function Welcome({ onStart }: { onStart: () => void }) {
       </div>
 
       {/* Left copy & CTA (bottom on mobile, left on PC) */}
-      <div className="animate-fade-up min-w-0 lg:order-1 lg:flex lg:flex-col lg:self-stretch">
-        <div className="hidden lg:block">
-          <Logo height={76} />
+      <div className="animate-fade-up min-w-0 lg:order-1">
+        <div className="hidden lg:block lg:pt-4">
+          <Logo height={80} />
         </div>
 
-        <div className="lg:my-auto lg:pb-10">
+        <div className="lg:mt-8">
         <h1 className="text-center text-[28px] leading-[1.14] font-semibold tracking-tight text-[#111111] sm:text-4xl lg:text-left lg:text-[52px] lg:leading-[1.1]">
           Belajar apa saja,{' '}
           <span className="text-sky-600">sesuai caramu.</span>
