@@ -142,7 +142,7 @@ export function SessionPage({ session, startInQuiz, onStartTopic, onExit }: Sess
             <div
               key={stage}
               className={`animate-page-enter mx-auto px-4 py-6 pb-24 sm:px-6 sm:py-8 sm:pb-12 md:px-10 md:py-10 ${
-                stage === 'material' ? 'max-w-5xl' : 'max-w-3xl'
+                stage === 'quiz' ? 'max-w-3xl' : 'max-w-5xl'
               }`}
             >
               {stage === 'material' && (

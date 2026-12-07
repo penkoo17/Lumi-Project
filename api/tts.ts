@@ -202,7 +202,7 @@ function readJsonBody(req: IncomingMessage): Promise<TTSPayload> {
   });
 }
 
-export default async function handler(req: IncomingMessage & { body?: TTSPayload }, res: ServerResponse) {
+export default async function handler(req: IncomingMessage & { body?: TTSPayload | string }, res: ServerResponse) {
   if (req.method !== 'POST') {
     res.statusCode = 405;
     res.setHeader('Content-Type', 'application/json');
@@ -211,7 +211,14 @@ export default async function handler(req: IncomingMessage & { body?: TTSPayload
   }
 
   try {
-    const payload = req.body && typeof req.body === 'object' ? req.body : await readJsonBody(req);
+    let payload: TTSPayload;
+    if (typeof req.body === 'string') {
+      payload = req.body ? (JSON.parse(req.body) as TTSPayload) : {};
+    } else if (req.body && typeof req.body === 'object') {
+      payload = req.body;
+    } else {
+      payload = await readJsonBody(req);
+    }
     const result = await executeTTSRequest(payload, process.env.GEMINI_API_KEY ?? '');
     res.statusCode = result.status;
     res.setHeader('Content-Type', 'application/json');

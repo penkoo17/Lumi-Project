@@ -24,8 +24,13 @@ interface ModelCallResult {
 
 const BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
 const DEFAULT_MODEL = 'gemini-flash-lite-latest';
-const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-flash-latest'];
-const REQUEST_TIMEOUT_MS = 25_000;
+const FALLBACK_MODELS = [
+  'gemini-3.5-flash-lite',
+  'gemini-3.5-flash',
+  'gemini-3.8-flash',
+  'gemini-flash-latest',
+];
+const REQUEST_TIMEOUT_MS = 18_000;
 const FALLBACK_STATUS = new Set([404, 429, 500, 502, 503, 504]);
 
 function describeStatus(status: number): string {
@@ -34,6 +39,25 @@ function describeStatus(status: number): string {
   if (status === 404) return 'Model AI tidak ditemukan atau sudah tidak tersedia.';
   if (status === 429) return 'Layanan AI sedang sibuk. Coba lagi dalam beberapa saat.';
   return 'Layanan AI sedang mengalami gangguan. Coba lagi nanti.';
+}
+
+function normalizeTurns(turns: Array<{ role: 'user' | 'model'; text: string }>) {
+  const merged: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [];
+  for (const turn of turns) {
+    const text = typeof turn.text === 'string' ? turn.text.trim() : '';
+    if (!text) continue;
+    const role = turn.role === 'model' ? 'model' : 'user';
+    const prev = merged[merged.length - 1];
+    if (prev && prev.role === role) {
+      prev.parts.push({ text });
+    } else {
+      merged.push({ role, parts: [{ text }] });
+    }
+  }
+  while (merged.length > 0 && merged[0].role === 'model') {
+    merged.shift();
+  }
+  return merged;
 }
 
 function extractText(data: GeminiResponse): { text?: string; error?: string } {
@@ -72,7 +96,7 @@ async function callModel(
     if (response.ok) {
       const parsed = extractText((await response.json()) as GeminiResponse);
       if (parsed.error) {
-        return { ok: false, text: '', status: 422, message: parsed.error, retryable: false };
+        return { ok: false, text: '', status: 422, message: parsed.error, retryable: true };
       }
       return { ok: true, text: parsed.text ?? '', status: 200, retryable: false };
     }
@@ -87,7 +111,7 @@ async function callModel(
       text: '',
       status: 502,
       message: 'Tidak dapat terhubung ke layanan AI.',
-      retryable: false,
+      retryable: true,
     };
   } finally {
     clearTimeout(timer);
@@ -107,10 +131,15 @@ export async function executeAIRequest(
     return { status: 400, data: { error: 'Format permintaan tidak valid.' } };
   }
 
+  const contents = normalizeTurns(payload.turns);
+  if (contents.length === 0) {
+    return { status: 400, data: { error: 'Pesan tidak boleh kosong.' } };
+  }
+
   const models = Array.from(new Set([primaryModel || DEFAULT_MODEL, ...FALLBACK_MODELS].filter(Boolean)));
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: payload.system }] },
-    contents: payload.turns.map((turn) => ({ role: turn.role, parts: [{ text: turn.text }] })),
+    contents,
     generationConfig: {
       temperature: payload.temperature ?? 0.7,
       ...(payload.schema && { responseMimeType: 'application/json', responseSchema: payload.schema }),
@@ -148,7 +177,7 @@ function readJsonBody(req: IncomingMessage): Promise<AIRequestPayload> {
   });
 }
 
-export default async function handler(req: IncomingMessage & { body?: AIRequestPayload }, res: ServerResponse) {
+export default async function handler(req: IncomingMessage & { body?: AIRequestPayload | string }, res: ServerResponse) {
   if (req.method !== 'POST') {
     res.statusCode = 405;
     res.setHeader('Content-Type', 'application/json');
@@ -157,7 +186,15 @@ export default async function handler(req: IncomingMessage & { body?: AIRequestP
   }
 
   try {
-    const payload = req.body && typeof req.body === 'object' ? req.body : await readJsonBody(req);
+    let payload: AIRequestPayload;
+    if (typeof req.body === 'string') {
+      payload = req.body ? (JSON.parse(req.body) as AIRequestPayload) : {};
+    } else if (req.body && typeof req.body === 'object') {
+      payload = req.body;
+    } else {
+      payload = await readJsonBody(req);
+    }
+
     const result = await executeAIRequest(payload, process.env.GEMINI_API_KEY ?? '', process.env.GEMINI_MODEL);
     res.statusCode = result.status;
     res.setHeader('Content-Type', 'application/json');

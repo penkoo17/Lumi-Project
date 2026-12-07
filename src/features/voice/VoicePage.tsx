@@ -349,8 +349,9 @@ export function VoicePage({ onOpenProfile }: VoicePageProps) {
       setLiveTranscript('');
       syncStage('thinking');
 
+      const prevHistory = historyRef.current;
       const userEntry: VoiceExchange = { id: createId('v'), role: 'user', text: cleaned };
-      const nextHistory = [...historyRef.current, userEntry];
+      const nextHistory = [...prevHistory, userEntry];
       historyRef.current = nextHistory;
       setHistory(nextHistory);
 
@@ -380,6 +381,8 @@ export function VoicePage({ onOpenProfile }: VoicePageProps) {
           }
         });
       } catch (error) {
+        historyRef.current = prevHistory;
+        setHistory(prevHistory);
         toast.error(getErrorMessage(error));
         if (handsFreeRef.current) {
           startListeningRef.current(false);
