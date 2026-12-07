@@ -77,10 +77,14 @@ export default defineConfig(({ mode }) => {
     ],
     server: {
       host: '0.0.0.0',
-      https: {
-        key: fs.readFileSync('./key.pem'),
-        cert: fs.readFileSync('./cert.pem'),
-      },
+      ...(fs.existsSync('./key.pem') && fs.existsSync('./cert.pem')
+        ? {
+            https: {
+              key: fs.readFileSync('./key.pem'),
+              cert: fs.readFileSync('./cert.pem'),
+            },
+          }
+        : {}),
     },
   };
 });
