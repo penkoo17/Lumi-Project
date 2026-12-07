@@ -112,7 +112,7 @@ Ketentuan isi:
 - summary: satu kalimat santai dan jelas yang merangkum inti materi.
 - introduction: pengenalan singkat tentang apa yang bakal dipelajari dan kenapa penting.
 - definition: pengertian dengan bahasa biasa yang langsung masuk akal.
-- explanation: 4 sampai 6 subbagian konkret yang berurutan dari dasar sampai bisa dipahami/dipraktikkan. Boleh sertakan blok kode markdown (\`\`\`python ... \`\`\`) atau contoh singkat di dalam body kalau topiknya butuh contoh kode/rumus.
+- explanation: 3 sampai 5 subbagian konkret yang berurutan dari dasar sampai bisa dipahami/dipraktikkan. Boleh sertakan blok kode markdown (\`\`\`python ... \`\`\`) atau contoh singkat di dalam body kalau topiknya butuh contoh kode/rumus.
 - howItWorks: alur cara kerjanya secara nyata dari awal sampai akhir.
 - analogy: analogi dari kehidupan sehari-hari yang gampang dibayangkan.
 - examples: 2 sampai 4 contoh penerapan nyata yang konkret.

@@ -23,14 +23,13 @@ interface ModelCallResult {
 }
 
 const BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
-const DEFAULT_MODEL = 'gemini-flash-lite-latest';
-const FALLBACK_MODELS = [
+const FAST_MODELS = [
+  'gemini-3.1-flash-lite',
   'gemini-3.5-flash-lite',
-  'gemini-3.5-flash',
-  'gemini-3.8-flash',
-  'gemini-flash-latest',
+  'gemini-flash-lite-latest',
 ];
-const REQUEST_TIMEOUT_MS = 18_000;
+const LEGACY_SLOWER_DEFAULTS = new Set(['gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-flash-latest']);
+const REQUEST_TIMEOUT_MS = 20_000;
 const FALLBACK_STATUS = new Set([404, 429, 500, 502, 503, 504]);
 
 function describeStatus(status: number): string {
@@ -136,7 +135,9 @@ export async function executeAIRequest(
     return { status: 400, data: { error: 'Pesan tidak boleh kosong.' } };
   }
 
-  const models = Array.from(new Set([primaryModel || DEFAULT_MODEL, ...FALLBACK_MODELS].filter(Boolean)));
+  const customPrimary = primaryModel && !LEGACY_SLOWER_DEFAULTS.has(primaryModel) ? primaryModel : '';
+  const models = Array.from(new Set([customPrimary, ...FAST_MODELS].filter(Boolean)));
+
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: payload.system }] },
     contents,

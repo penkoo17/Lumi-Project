@@ -34,9 +34,12 @@ interface ProxyResponse {
   error?: string;
 }
 
-const TRANSIENT_STATUS = new Set([429, 500, 502, 503, 504]);
+const CLIENT_TIMEOUT_MS = 38_000;
 
-async function generateOnce(request: GenerateRequest, schema?: Schema): Promise<{ text?: string; error: string; retryable: boolean }> {
+async function generate(request: GenerateRequest, schema?: Schema): Promise<string> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), CLIENT_TIMEOUT_MS);
+
   let response: Response;
   try {
     response = await fetch('/api/ai', {
@@ -48,47 +51,29 @@ async function generateOnce(request: GenerateRequest, schema?: Schema): Promise<
         temperature: request.temperature,
         ...(schema && { schema }),
       }),
+      signal: controller.signal,
     });
-  } catch {
-    return {
-      error: 'Tidak dapat terhubung ke server. Periksa koneksi internet kamu.',
-      retryable: true,
-    };
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'AbortError') {
+      throw new AIServiceError('Penyusunan terlalu lama. Silakan coba lagi.');
+    }
+    throw new AIServiceError('Tidak dapat terhubung ke server. Periksa koneksi internet kamu.');
+  } finally {
+    window.clearTimeout(timer);
   }
 
   let data: ProxyResponse;
   try {
     data = (await response.json()) as ProxyResponse;
   } catch {
-    return {
-      error: 'Layanan AI sedang mengalami gangguan. Coba lagi nanti.',
-      retryable: true,
-    };
+    throw new AIServiceError('Layanan AI sedang mengalami gangguan. Coba lagi nanti.');
   }
 
   if (!response.ok || !data.text) {
-    return {
-      error: data.error ?? 'Layanan AI sedang mengalami gangguan. Coba lagi nanti.',
-      retryable: TRANSIENT_STATUS.has(response.status),
-    };
+    throw new AIServiceError(data.error ?? 'Layanan AI sedang mengalami gangguan. Coba lagi nanti.');
   }
 
-  return { text: data.text, error: '', retryable: false };
-}
-
-async function generate(request: GenerateRequest, schema?: Schema): Promise<string> {
-  const maxAttempts = 2;
-  let lastError = 'Layanan AI sedang mengalami gangguan. Coba lagi nanti.';
-
-  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-    const result = await generateOnce(request, schema);
-    if (result.text) return result.text;
-    lastError = result.error;
-    if (!result.retryable) break;
-    await new Promise((resolve) => window.setTimeout(resolve, 650 * (attempt + 1)));
-  }
-
-  throw new AIServiceError(lastError);
+  return data.text;
 }
 
 export function generateText(request: GenerateRequest): Promise<string> {

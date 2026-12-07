@@ -48,7 +48,15 @@ function Workspace() {
   const renderView = () => {
     switch (view.name) {
       case 'creating':
-        return <SessionLoading input={view.input} />;
+        return (
+          <SessionLoading
+            input={view.input}
+            onCancel={() => {
+              setDraft(view.input);
+              setView({ name: 'write' });
+            }}
+          />
+        );
       case 'write':
         return (
           <WritePage
