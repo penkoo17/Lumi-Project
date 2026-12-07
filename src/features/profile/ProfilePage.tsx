@@ -75,7 +75,7 @@ export function ProfilePage() {
       <div className="relative z-10 h-full overflow-y-auto">
         <div className="mx-auto max-w-5xl px-4 pt-6 pb-28 sm:px-6 md:px-10 md:py-10">
           {/* Identity Hero Card */}
-          <section className="relative overflow-hidden rounded-3xl border border-neutral-200/80 bg-white/95 p-6 shadow-xs backdrop-blur-sm sm:p-8">
+          <section className="glass-card relative overflow-hidden rounded-[26px] p-6 sm:p-8">
             <div className="pointer-events-none absolute -right-4 -bottom-4 text-sky-500 opacity-[0.12]">
               <WhaleMotif className="w-44 sm:w-56" />
             </div>
@@ -222,7 +222,7 @@ export function ProfilePage() {
           </section>
 
           {/* AI Personalization Preview Card */}
-          <section className="relative mt-5 overflow-hidden rounded-2xl border border-sky-200/70 bg-sky-50/45 p-6 shadow-xs">
+          <section className="glass-card-sky relative mt-5 overflow-hidden rounded-[24px] p-6">
             <div className="pointer-events-none absolute top-3 right-4 text-sky-600 opacity-[0.14]">
               <JellyfishMotif className="w-14" />
             </div>
@@ -245,7 +245,7 @@ export function ProfilePage() {
           </section>
 
           {/* Voice Buddy Card */}
-          <section className="mt-5 rounded-2xl border border-neutral-200/80 bg-white/95 p-6 shadow-xs">
+          <section className="glass-card mt-5 rounded-[24px] p-6">
             <h2 className="text-sm font-semibold text-[#111111]">Teman Ngobrol Lumi Voice</h2>
             <p className="mt-0.5 text-xs leading-5 text-neutral-500">Pilih hiu yang menemanimu ngobrol. Masing-masing punya suara berbeda.</p>
             <div className="mt-4 grid grid-cols-2 gap-3">
@@ -278,7 +278,7 @@ export function ProfilePage() {
           </section>
 
           {/* Data Management Card */}
-          <section className="mt-5 flex flex-col justify-between gap-4 rounded-2xl border border-neutral-200/80 bg-white/95 p-6 shadow-xs sm:flex-row sm:items-center">
+          <section className="glass-card mt-5 flex flex-col justify-between gap-4 rounded-[24px] p-6 sm:flex-row sm:items-center">
             <div>
               <h2 className="text-sm font-semibold text-[#111111]">Data belajar lokal</h2>
               <p className="mt-0.5 text-xs leading-5 text-neutral-500">

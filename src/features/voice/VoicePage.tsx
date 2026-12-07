@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Mic, MicOff, RotateCcw, Send, Volume2 } from 'lucide-react';
+import { Mic, MicOff, RotateCcw, Send, Shuffle, Sparkles } from 'lucide-react';
 import { getErrorMessage } from '../../lib/gemini';
+import { pickRandomVoiceStarters } from '../../lib/suggestions';
 import { cn, createId } from '../../lib/utils';
 import {
   generateVoiceReply,
@@ -13,7 +14,6 @@ import {
 } from '../../services/voice';
 import { useLearning } from '../../state/learning-context';
 import { useToast } from '../../components/toast/toast-context';
-import { Button } from '../../components/ui/Button';
 import { OceanSurfaceBg } from '../../components/ui/OceanSurfaceBg';
 import { SeaAvatar } from '../../components/ui/SeaAvatar';
 import { VOICE_PERSONA_EVENT, loadVoicePersona } from '../../lib/voicePreference';
@@ -65,10 +65,14 @@ interface VoicePageProps {
 
 const SILENCE_COMMIT_MS = 2400;
 
-const STARTER_PROMPTS = [
-  'Ceritain dong kenapa langit warnanya biru',
-  'Jelasin cara kerja internet dari awal sampai akhir',
-  'Lagi santai nih, kasih fakta seru soal otak manusia',
+const WAVE_BARS = [
+  { height: 14, delay: '0ms' },
+  { height: 22, delay: '120ms' },
+  { height: 30, delay: '240ms' },
+  { height: 24, delay: '80ms' },
+  { height: 32, delay: '200ms' },
+  { height: 20, delay: '300ms' },
+  { height: 14, delay: '150ms' },
 ];
 
 export function VoicePage({ onOpenProfile }: VoicePageProps) {
@@ -78,6 +82,9 @@ export function VoicePage({ onOpenProfile }: VoicePageProps) {
   const [stage, setStage] = useState<VoiceStage>('standby');
   const [mouth, setMouth] = useState<MouthFrame>('closed');
   const [persona, setPersonaState] = useState<VoicePersona>(loadVoicePersona);
+  const [starterPrompts, setStarterPrompts] = useState<string[]>(() =>
+    pickRandomVoiceStarters(profile?.educationLevel, 3),
+  );
   const personaRef = useRef<VoicePersona>(loadVoicePersona());
   const preferredPersonaRef = useRef<VoicePersona>(loadVoicePersona());
   const [handsFree, setHandsFree] = useState(false);
@@ -562,126 +569,244 @@ export function VoicePage({ onOpenProfile }: VoicePageProps) {
     );
   };
 
+  const reshuffleStarters = () => {
+    setStarterPrompts((prev) => pickRandomVoiceStarters(profile?.educationLevel, 3, prev));
+  };
+
   const statusLabel =
     stage === 'listening'
       ? liveTranscript
-        ? `${PERSONA_NAME[persona]} nunggu sampai kamu selesai ngomong...`
-        : 'Mendengarkan kamu... langsung ngomong bebas aja'
+        ? `${PERSONA_NAME[persona]} mendengarkan... selesai bicara untuk mengirim`
+        : 'Mendengarkan... langsung ngobrol bebas aja'
       : stage === 'thinking'
-        ? `${PERSONA_NAME[persona]} lagi mikir sebentar...`
+        ? `${PERSONA_NAME[persona]} sedang berpikir...`
         : stage === 'speaking'
-          ? `${PERSONA_NAME[persona]} sedang ngomong · ketuk hiu untuk memotong`
-          : 'Mode suara bebas sentuh · ketuk tombol di bawah untuk mulai';
+          ? `${PERSONA_NAME[persona]} berbicara · ketuk hiu untuk memotong`
+          : `Siap ngobrol bareng ${PERSONA_NAME[persona]}`;
+
+  const isNala = persona === 'nala';
+  const isActiveWave = stage === 'listening' || stage === 'speaking' || stage === 'thinking';
 
   return (
     <div className="relative h-full overflow-hidden">
-      <OceanSurfaceBg />
+      <OceanSurfaceBg variant="voice" />
 
       <div className="relative z-10 flex h-full flex-col overflow-y-auto">
-        {/* Top Header — Always Clean Single-Line on All Devices */}
-        <header className="mx-auto flex w-full max-w-3xl shrink-0 items-center justify-between gap-3 px-4 pt-5 sm:px-6 md:px-10 md:pt-8">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-sky-50 text-sky-600 ring-1 ring-sky-200/80">
-              <Volume2 className="size-4" />
-            </span>
+        {/* Clean Minimalist Top Bar */}
+        <header className="mx-auto flex w-full max-w-4xl shrink-0 items-center justify-between gap-3 px-4 pt-5 sm:px-6 md:px-10 md:pt-8">
+          <div className="glass-pill inline-flex min-w-0 items-center gap-2.5 rounded-full py-1.5 pr-3.5 pl-2.5">
+            <span
+              className={cn(
+                'size-2.5 shrink-0 rounded-full transition-colors',
+                stage === 'listening' && 'animate-pulse bg-emerald-500 ring-4 ring-emerald-500/20',
+                stage === 'thinking' && 'animate-bounce bg-amber-400 ring-4 ring-amber-400/20',
+                stage === 'speaking' && (isNala ? 'animate-pulse bg-teal-500 ring-4 ring-teal-500/20' : 'animate-pulse bg-sky-500 ring-4 ring-sky-500/20'),
+                stage === 'standby' && (isNala ? 'bg-teal-400' : 'bg-sky-400'),
+              )}
+            />
             <div className="min-w-0">
-              <h1 className="truncate text-base font-semibold tracking-tight text-[#111111] sm:text-lg">
-                Lumi Voice
+              <h1 className="truncate text-xs font-semibold tracking-tight text-[#111111] sm:text-[13px]">
+                Lumi Voice · {PERSONA_NAME[persona]}
               </h1>
-              <p className="truncate text-xs text-neutral-400">Ngobrol langsung bareng {PERSONA_NAME[persona]} si Hiu</p>
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {activeTopic && (
+            <div className="glass-pill hidden max-w-xs items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-sky-900 md:inline-flex">
+              <Sparkles className="size-3.5 shrink-0 text-sky-500" />
+              <span className="truncate">{activeTopic}</span>
+            </div>
+          )}
+
+          <div className="flex shrink-0 items-center gap-2">
             {history.length > 0 && (
-              <Button
-                variant="ghost"
-                size="sm"
-                icon={<RotateCcw className="size-3.5" />}
+              <button
+                type="button"
                 onClick={handleReset}
+                aria-label="Ulangi obrolan"
+                className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-neutral-600 transition hover:text-[#111111] active:scale-95"
               >
+                <RotateCcw className="size-3.5" />
                 <span className="hidden sm:inline">Ulangi</span>
-              </Button>
+              </button>
             )}
             {profile && (
               <button
                 type="button"
                 onClick={onOpenProfile}
                 aria-label="Buka profil"
-                className="shrink-0 rounded-full transition active:scale-95 md:hidden"
+                className="glass-pill shrink-0 rounded-full p-0.5 transition active:scale-95 md:hidden"
               >
-                <SeaAvatar avatar={profile.avatar} className="size-8" />
+                <SeaAvatar avatar={profile.avatar} className="size-7" />
               </button>
             )}
           </div>
         </header>
 
-        {/* Centerpiece Mascot & Live Voice Stage */}
-        <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-4 py-5 pb-28 sm:px-6 md:pb-12">
-          {activeTopic && (
-            <div className="relative z-20 mb-6 flex max-w-full flex-col items-center sm:mb-7">
-              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-sky-200/90 bg-white/95 px-3.5 py-1.5 text-xs font-medium text-sky-800 shadow-xs backdrop-blur-sm">
-                <span className="size-1.5 shrink-0 rounded-full bg-sky-500" />
-                <span className="shrink-0">Topik:</span>
-                <span className="truncate font-semibold text-[#111111]">{activeTopic}</span>
+        {/* Mobile Active Topic Pill */}
+        {activeTopic && (
+          <div className="mt-3 flex justify-center px-4 md:hidden">
+            <div className="glass-pill inline-flex max-w-full items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-sky-900">
+              <Sparkles className="size-3 shrink-0 text-sky-500" />
+              <span className="truncate">{activeTopic}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Iconic AI Voice Center Stage */}
+        <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-4 pb-28 sm:px-6 md:pb-10">
+          {/* Luminous Fluid AI Orb Halo + Mascot */}
+          <div className="relative flex items-center justify-center">
+            {/* Rotating fluid luminous orb glow */}
+            <div
+              aria-hidden="true"
+              className={cn(
+                'pointer-events-none absolute size-64 rounded-full blur-2xl transition-all duration-700 sm:size-72',
+                stage === 'speaking' || stage === 'thinking' ? 'animate-voice-orb-fast opacity-80' : 'animate-voice-orb opacity-55',
+              )}
+              style={{
+                background:
+                  stage === 'listening'
+                    ? 'conic-gradient(from 0deg, rgba(16,185,129,0.34), rgba(56,189,248,0.28), rgba(167,243,208,0.35), rgba(16,185,129,0.34))'
+                    : isNala
+                      ? 'conic-gradient(from 0deg, rgba(45,212,191,0.36), rgba(56,189,248,0.24), rgba(244,114,182,0.22), rgba(45,212,191,0.36))'
+                      : 'conic-gradient(from 0deg, rgba(56,189,248,0.42), rgba(129,140,248,0.24), rgba(34,211,238,0.34), rgba(56,189,248,0.42))',
+              }}
+            />
+
+            {/* Sonar expanding voice rings */}
+            {(stage === 'listening' || stage === 'speaking') && (
+              <>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'animate-voice-ring pointer-events-none absolute size-52 rounded-full border sm:size-60',
+                    stage === 'listening'
+                      ? 'border-emerald-400/50'
+                      : isNala
+                        ? 'border-teal-400/50'
+                        : 'border-sky-400/50',
+                  )}
+                />
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'animate-voice-ring pointer-events-none absolute size-52 rounded-full border sm:size-60',
+                    stage === 'listening'
+                      ? 'border-emerald-300/35'
+                      : isNala
+                        ? 'border-teal-300/35'
+                        : 'border-sky-300/35',
+                  )}
+                  style={{ animationDelay: '0.9s' }}
+                />
+              </>
+            )}
+
+            <div className="relative z-10">
+              <SharkMascot persona={persona} stage={stage} mouth={mouth} onClick={handleMascotTap} />
+            </div>
+          </div>
+
+          {/* Acoustic Waveform Bar Visualizer + Status */}
+          <div className="mt-5 flex flex-col items-center gap-2.5">
+            <div className="flex h-8 items-center gap-1.5" aria-hidden="true">
+              {WAVE_BARS.map((bar, idx) => (
+                <span
+                  key={idx}
+                  className={cn(
+                    'w-1 rounded-full transition-all duration-300',
+                    isActiveWave && 'animate-voice-bar',
+                    stage === 'listening'
+                      ? 'bg-emerald-500'
+                      : stage === 'thinking'
+                        ? 'bg-amber-400'
+                        : stage === 'speaking'
+                          ? isNala
+                            ? 'bg-teal-500'
+                            : 'bg-sky-500'
+                          : 'bg-neutral-300/80',
+                  )}
+                  style={{
+                    height: isActiveWave ? `${bar.height}px` : '6px',
+                    animationDelay: bar.delay,
+                    animationDuration: stage === 'speaking' ? '0.68s' : stage === 'thinking' ? '1.2s' : '0.9s',
+                  }}
+                />
+              ))}
+            </div>
+
+            <p className="max-w-md text-center text-xs font-medium text-neutral-500">{statusLabel}</p>
+          </div>
+
+          {/* Frosted Glass Live Caption Card */}
+          <div className="glass-card mt-4 max-h-40 w-full max-w-xl overflow-y-auto rounded-[24px] px-5 py-4 text-center sm:px-6">
+            {liveTranscript ? (
+              <div>
+                <p className="text-[10px] font-semibold tracking-wider text-emerald-600 uppercase">Kamu</p>
+                <p className="mt-1 text-[15px] leading-6 font-medium text-[#111111]">“{liveTranscript}”</p>
+              </div>
+            ) : (
+              <div>
+                <p className="text-[10px] font-semibold tracking-wider text-sky-600 uppercase">
+                  {PERSONA_NAME[persona]}
+                </p>
+                <p className="mt-1 text-[15px] leading-6 text-neutral-700">{currentSubtitle}</p>
+              </div>
+            )}
+          </div>
+
+          {/* Dynamic Randomized Starter Voice Suggestions */}
+          {history.length === 0 && stage === 'standby' && (
+            <div className="mt-4 w-full max-w-xl">
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {starterPrompts.map((prompt) => (
+                  <button
+                    key={prompt}
+                    type="button"
+                    onClick={() => {
+                      ensureAudioContext();
+                      void processUserUtterance(prompt);
+                    }}
+                    className="glass-pill rounded-full px-3.5 py-1.5 text-xs font-medium text-neutral-700 transition hover:-translate-y-0.5 hover:text-[#111111] active:scale-95"
+                  >
+                    “{prompt}”
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={reshuffleStarters}
+                  aria-label="Acak saran obrolan"
+                  title="Acak saran obrolan"
+                  className="glass-pill grid size-8 place-items-center rounded-full text-sky-600 transition hover:bg-white active:scale-95"
+                >
+                  <Shuffle className="size-3.5" />
+                </button>
               </div>
             </div>
           )}
 
-          <SharkMascot persona={persona} stage={stage} mouth={mouth} onClick={handleMascotTap} />
-
-          {/* Live Status Pill */}
-          <div className="mt-6 inline-flex max-w-full items-center gap-2 rounded-full border border-neutral-200/80 bg-white/90 px-3.5 py-1.5 text-xs font-medium text-neutral-600 shadow-xs backdrop-blur-sm">
-            <span
-              className={cn(
-                'size-2 shrink-0 rounded-full',
-                stage === 'listening' && 'animate-pulse bg-emerald-500',
-                stage === 'thinking' && 'animate-bounce bg-amber-400',
-                stage === 'speaking' && 'animate-pulse bg-sky-500',
-                stage === 'standby' && 'bg-neutral-300',
-              )}
-            />
-            <span className="truncate">{statusLabel}</span>
-          </div>
-
-          {/* Subtitle / Live Transcript Card */}
-          <div className="mt-5 max-h-40 w-full max-w-xl overflow-y-auto rounded-2xl border border-neutral-200/80 bg-white/92 px-5 py-4 text-center shadow-xs backdrop-blur-sm">
-            {liveTranscript ? (
-              <p className="text-[15px] leading-6 font-medium text-[#111111]">“{liveTranscript}”</p>
-            ) : (
-              <p className="text-[15px] leading-6 text-neutral-700">{currentSubtitle}</p>
+          {/* Floating AI Voice Control Dock */}
+          <div className="glass-pill mt-6 inline-flex items-center gap-2 rounded-full p-2">
+            {history.length > 0 && (
+              <button
+                type="button"
+                onClick={handleReset}
+                aria-label="Reset percakapan"
+                className="grid size-11 place-items-center rounded-full bg-neutral-100/90 text-neutral-600 transition hover:bg-neutral-200/80 hover:text-[#111111] active:scale-95"
+              >
+                <RotateCcw className="size-4" />
+              </button>
             )}
-          </div>
 
-          {/* Starter Quick Voice Prompts when empty */}
-          {history.length === 0 && stage === 'standby' && (
-            <div className="mt-4 flex flex-wrap justify-center gap-2">
-              {STARTER_PROMPTS.map((prompt) => (
-                <button
-                  key={prompt}
-                  type="button"
-                  onClick={() => {
-                    ensureAudioContext();
-                    void processUserUtterance(prompt);
-                  }}
-                  className="rounded-full border border-neutral-200/90 bg-white/90 px-3.5 py-1.5 text-xs font-medium text-neutral-600 transition hover:border-sky-300 hover:bg-sky-50/50 hover:text-[#111111]"
-                >
-                  “{prompt}”
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Primary Hands-Free Control Bar */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
             <button
               type="button"
               onClick={toggleHandsFree}
               className={cn(
-                'inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold shadow-md transition active:scale-95',
+                'inline-flex h-12 items-center gap-2.5 rounded-full px-7 text-sm font-semibold shadow-md transition active:scale-95',
                 handsFree
-                  ? 'bg-rose-600 text-white hover:bg-rose-700'
-                  : 'bg-[#111111] text-white hover:bg-[#2a2a2c]',
+                  ? 'bg-rose-600 text-white shadow-rose-600/25 hover:bg-rose-700'
+                  : 'bg-[#111111] text-white shadow-black/20 hover:bg-[#232326]',
               )}
             >
               {handsFree ? (
@@ -701,10 +826,10 @@ export function VoicePage({ onOpenProfile }: VoicePageProps) {
               <button
                 type="button"
                 onClick={commitCapturedSpeech}
-                className="animate-fade-up inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-4 py-3 text-xs font-semibold text-sky-800 transition hover:bg-sky-100 active:scale-95"
+                className="animate-fade-up inline-flex h-11 items-center gap-1.5 rounded-full bg-sky-600 px-4 text-xs font-semibold text-white shadow-sm shadow-sky-600/25 transition hover:bg-sky-700 active:scale-95"
               >
                 <Send className="size-3.5" />
-                Kirim sekarang
+                Kirim
               </button>
             )}
           </div>

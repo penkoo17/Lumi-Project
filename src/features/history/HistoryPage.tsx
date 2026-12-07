@@ -127,14 +127,14 @@ export function HistoryPage({ onOpenSession, onOpenProfile }: HistoryPageProps) 
           )}
 
           {filtered.length === 0 ? (
-            <div className="mt-8 flex flex-col items-center rounded-2xl border border-dashed border-neutral-200 bg-white/85 px-6 py-12 text-center">
+            <div className="glass-card mt-8 flex flex-col items-center rounded-[24px] px-6 py-12 text-center">
               <JellyfishMotif className="w-14 text-sky-400 opacity-60" />
               <p className="mt-2 text-sm text-neutral-500">
                 {sessions.length === 0 ? 'Belum ada materi yang dipelajari.' : 'Tidak ada materi yang cocok.'}
               </p>
             </div>
           ) : (
-            <div className="animate-fade-up mt-4 divide-y divide-neutral-100 overflow-hidden rounded-2xl border border-neutral-200/80 bg-white/95 shadow-xs sm:mt-5">
+            <div className="glass-card animate-fade-up mt-4 divide-y divide-neutral-200/60 overflow-hidden rounded-[24px] sm:mt-5">
               {filtered.map((session) => (
                 <SessionRow
                   key={session.id}

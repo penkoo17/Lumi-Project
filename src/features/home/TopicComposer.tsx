@@ -34,7 +34,7 @@ export function TopicComposer({ initialValue = '', onSubmit }: TopicComposerProp
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-neutral-200 bg-white p-2 shadow-sm transition focus-within:border-sky-300 focus-within:ring-4 focus-within:ring-sky-100"
+      className="rounded-[22px] border border-white/90 bg-white/95 p-2 shadow-[0_10px_30px_-14px_rgba(14,165,233,0.2)] ring-1 ring-neutral-200/80 transition focus-within:ring-2 focus-within:ring-sky-400/80"
     >
       <textarea
         ref={textareaRef}
@@ -42,14 +42,19 @@ export function TopicComposer({ initialValue = '', onSubmit }: TopicComposerProp
         onChange={(event) => setValue(event.target.value)}
         onKeyDown={handleKeyDown}
         rows={2}
-        placeholder="Tulis topik, pertanyaan, atau hal yang membingungkan…"
+        placeholder="Tulis topik, pertanyaan, atau materi yang bikin penasaran…"
         className="block w-full resize-none bg-transparent px-3 pt-2.5 text-base leading-6 text-[#111111] placeholder:text-neutral-400 focus:outline-none sm:text-[15px]"
       />
-      <div className="flex items-center justify-end gap-3 px-2 pt-1.5 pb-1 sm:justify-between sm:px-3">
+      <div className="flex items-center justify-end gap-3 px-2 pt-2 pb-1 sm:justify-between sm:px-3">
         <span className="hidden text-xs text-neutral-400 sm:inline">
           Enter untuk mulai · Shift + Enter untuk baris baru
         </span>
-        <Button type="submit" disabled={!value.trim()} iconRight={<ArrowRight className="size-4" />} className="w-full sm:w-auto">
+        <Button
+          type="submit"
+          disabled={!value.trim()}
+          iconRight={<ArrowRight className="size-4" />}
+          className="w-full rounded-xl sm:w-auto"
+        >
           Mulai belajar
         </Button>
       </div>

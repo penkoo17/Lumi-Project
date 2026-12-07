@@ -48,7 +48,7 @@ export function Sidebar({ view, onNavigate }: SidebarProps) {
   const activeSessionId = view.name === 'session' ? view.sessionId : null;
 
   return (
-    <aside className="hidden w-64 shrink-0 flex-col border-r border-neutral-200/80 bg-[#fbfbfd] md:flex">
+    <aside className="hidden w-64 shrink-0 flex-col border-r border-neutral-200/75 bg-white/75 backdrop-blur-xl md:flex">
       <div className="flex h-20 items-center px-5">
         <button
           type="button"
