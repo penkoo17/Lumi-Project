@@ -1,6 +1,8 @@
+
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import fs from 'node:fs';
 import { executeAIRequest } from './api/ai.ts';
 import { executeTTSRequest } from './api/tts.ts';
 
@@ -65,11 +67,20 @@ function localAiProxy(apiKey: string, model: string): Plugin {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
+
   return {
     base: './',
+    plugins: [
+      react(),
+      tailwindcss(),
+      localAiProxy(env.GEMINI_API_KEY ?? '', env.GEMINI_MODEL ?? ''),
+    ],
     server: {
-      allowedHosts: ['.trycloudflare.com'],
+      host: '0.0.0.0',
+      https: {
+        key: fs.readFileSync('./key.pem'),
+        cert: fs.readFileSync('./cert.pem'),
+      },
     },
-    plugins: [react(), tailwindcss(), localAiProxy(env.GEMINI_API_KEY ?? '', env.GEMINI_MODEL ?? '')],
   };
 });
